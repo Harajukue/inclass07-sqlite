@@ -1,7 +1,3 @@
-// In-Class Activity #07 — Flutter SQLite (Local Storage Part 1)
-// CSC 4360 — Mobile App Development — Spring 2026
-// Luci Liu
-
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
 
@@ -39,7 +35,7 @@ class _HomePageState extends State<HomePage> {
 
   final _nameCtrl = TextEditingController();
   final _ageCtrl = TextEditingController();
-  final _idCtrl = TextEditingController(); // for update / delete / query-by-id
+  final _idCtrl = TextEditingController();
 
   List<Map<String, dynamic>> _results = [];
   String _statusMsg = 'Ready. Use the buttons below to test CRUD operations.';
@@ -51,8 +47,6 @@ class _HomePageState extends State<HomePage> {
     _idCtrl.dispose();
     super.dispose();
   }
-
-  // ── CRUD handlers ─────────────────────────────────────────
 
   Future<void> _insert() async {
     final name = _nameCtrl.text.trim();
@@ -78,7 +72,6 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  // Part 2: query by ID
   Future<void> _queryById() async {
     final id = int.tryParse(_idCtrl.text.trim());
     if (id == null) {
@@ -119,7 +112,6 @@ class _HomePageState extends State<HomePage> {
     await _queryAll();
   }
 
-  // Part 2: delete all
   Future<void> _deleteAll() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -149,8 +141,6 @@ class _HomePageState extends State<HomePage> {
 
   void _setStatus(String msg) => setState(() => _statusMsg = msg);
 
-  // ── Build ─────────────────────────────────────────────────
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -166,7 +156,6 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Input fields ──────────────────────────────
             _SectionLabel('Input Fields'),
             const SizedBox(height: 8),
             Row(
@@ -194,7 +183,6 @@ class _HomePageState extends State<HomePage> {
 
             const SizedBox(height: 20),
 
-            // ── Core CRUD buttons ─────────────────────────
             _SectionLabel('Core CRUD'),
             const SizedBox(height: 10),
             Row(
@@ -243,7 +231,6 @@ class _HomePageState extends State<HomePage> {
 
             const SizedBox(height: 20),
 
-            // ── Part 2 buttons ────────────────────────────
             _SectionLabel('Part 2 Features'),
             const SizedBox(height: 10),
             Row(
@@ -270,7 +257,6 @@ class _HomePageState extends State<HomePage> {
 
             const SizedBox(height: 20),
 
-            // ── Status message ────────────────────────────
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
@@ -286,7 +272,6 @@ class _HomePageState extends State<HomePage> {
 
             const SizedBox(height: 16),
 
-            // ── Results list ──────────────────────────────
             if (_results.isNotEmpty) ...[
               _SectionLabel('Results (${_results.length} record(s))'),
               const SizedBox(height: 8),
@@ -298,8 +283,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-
-// ── Helper widgets ────────────────────────────────────────────
 
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);

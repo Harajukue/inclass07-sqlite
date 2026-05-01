@@ -1,14 +1,9 @@
-// In-Class Activity #07 — Flutter SQLite (Local Storage Part 1)
-// CSC 4360 — Mobile App Development — Spring 2026
-// Luci Liu
-
 import 'package:sqflite/sqflite.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart';
 import 'dart:io';
 
 class DatabaseHelper {
-  // Singleton: only one instance ever exists
   static final DatabaseHelper _instance = DatabaseHelper._internal();
   factory DatabaseHelper() => _instance;
   DatabaseHelper._internal();
@@ -20,7 +15,6 @@ class DatabaseHelper {
 
   Database? _database;
 
-  // Lazy-init: open DB on first access, reuse after
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
@@ -47,8 +41,6 @@ class DatabaseHelper {
     ''');
   }
 
-  // ── CRUD ────────────────────────────────────────────────────
-
   Future<int> insert(Map<String, dynamic> row) async {
     Database db = await database;
     int id = await db.insert(_tableName, row);
@@ -65,7 +57,6 @@ class DatabaseHelper {
     return rows;
   }
 
-  // Part 2: query a single record by ID
   Future<Map<String, dynamic>?> queryById(int id) async {
     Database db = await database;
     List<Map<String, dynamic>> results = await db.query(
@@ -105,7 +96,6 @@ class DatabaseHelper {
     return count;
   }
 
-  // Part 2: clear entire table
   Future<int> deleteAll() async {
     Database db = await database;
     int count = await db.delete(_tableName);
